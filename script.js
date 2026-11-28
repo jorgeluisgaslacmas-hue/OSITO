@@ -997,3 +997,25 @@ document.addEventListener("DOMContentLoaded", function () {
     })();
 
 });
+const CLAVE_CORRECTA = "valeria"; // Cambia aquí tu contraseña
+
+const pantallaBloqueo = document.getElementById("pantalla-bloqueo");
+const inputClave = document.getElementById("input-clave");
+const btnEntrar = document.getElementById("btn-entrar");
+const errorClave = document.getElementById("error-clave");
+
+function validarClave() {
+  if (inputClave.value.trim() === CLAVE_CORRECTA) {
+    pantallaBloqueo.style.display = "none";
+    errorClave.textContent = "";
+  } else {
+    errorClave.textContent = "Contraseña incorrecta, inténtalo de nuevo.";
+    inputClave.value = "";
+    inputClave.focus();
+  }
+}
+
+btnEntrar.addEventListener("click", validarClave);
+inputClave.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") validarClave();
+});
