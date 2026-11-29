@@ -996,7 +996,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     })();
 
-});const CLAVE_CORRECTA = "valeria"; // Cambia aquí tu contraseña
+});const CLAVE_CORRECTA = "4007547492562480131919645"; // Cambia aquí tu contraseña
 
 const pantallaBloqueo = document.getElementById("pantalla-bloqueo");
 const inputClave = document.getElementById("input-clave");
