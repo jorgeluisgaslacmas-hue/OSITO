@@ -995,26 +995,108 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     })();
+document.addEventListener("DOMContentLoaded", () => {
+  const CLAVE_CORRECTA = "valeria"; // Cambia aquí tu contraseña
 
-});const CLAVE_CORRECTA = "valeria"; // Cambia aquí tu contraseña
+  const pantallaBloqueo = document.getElementById("pantalla-bloqueo");
+  const inputClave = document.getElementById("input-clave");
+  const btnEntrar = document.getElementById("btn-entrar");
+  const errorClave = document.getElementById("error-clave");
 
-const pantallaBloqueo = document.getElementById("pantalla-bloqueo");
-const inputClave = document.getElementById("input-clave");
-const btnEntrar = document.getElementById("btn-entrar");
-const errorClave = document.getElementById("error-clave");
+  if (!pantallaBloqueo || !inputClave || !btnEntrar) return;
 
-function validarClave() {
-  if (inputClave.value.trim() === CLAVE_CORRECTA) {
-    pantallaBloqueo.style.display = "none";
-    errorClave.textContent = "";
-  } else {
-    errorClave.textContent = "Contraseña incorrecta, inténtalo de nuevo.";
-    inputClave.value = "";
-    inputClave.focus();
+  function iniciarEfectoBromita() {
+    const overlay = document.createElement("div");
+    overlay.id = "efecto-broma";
+    overlay.style.cssText = `
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: rgba(20, 6, 12, 0.72);
+      color: #fff;
+      font-family: sans-serif;
+      text-align: center;
+      padding: 20px;
+      transition: background-color 0.12s ease;
+      pointer-events: auto;
+    `;
+
+    const mensaje = document.createElement("div");
+    mensaje.style.cssText = `
+      background: #2b0d19;
+      border: 2px solid #ff6b9d;
+      border-radius: 14px;
+      padding: 20px 26px;
+      max-width: 360px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    `;
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = "⚠️ Advertencia del sistema";
+    titulo.style.cssText = "margin: 0 0 8px; font-size: 1.2rem; color: #ff85ad;";
+
+    const texto = document.createElement("p");
+    texto.textContent = "Detectando exceso de ternura para Valeria...";
+    texto.style.cssText = "margin: 0; font-size: 1rem;";
+
+    mensaje.appendChild(titulo);
+    mensaje.appendChild(texto);
+    overlay.appendChild(mensaje);
+    document.body.appendChild(overlay);
+
+    const frases = [
+      "Detectando exceso de ternura para Valeria...",
+      "Sobrecarga de cariño en progreso...",
+      "Nivel de amor superando el límite permitido...",
+      "¡Alerta! Sorpresa desbloqueada ❤️"
+    ];
+
+    let intervaloMs = 700;
+    let paso = 0;
+    let flashActivo = false;
+
+    function tick() {
+      paso++;
+      flashActivo = !flashActivo;
+
+      overlay.style.background = flashActivo
+        ? "rgba(255, 77, 136, 0.28)"
+        : "rgba(20, 6, 12, 0.75)";
+
+      texto.textContent = frases[paso % frases.length];
+      intervaloMs = Math.max(140, Math.round(intervaloMs * 0.84));
+
+      if (paso >= 14) {
+        overlay.remove();
+        return;
+      }
+
+      setTimeout(tick, intervaloMs);
+    }
+
+    setTimeout(tick, intervaloMs);
   }
-}
 
-btnEntrar.addEventListener("click", validarClave);
-inputClave.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") validarClave();
+  function validarClave() {
+    if (inputClave.value.trim() === CLAVE_CORRECTA) {
+      pantallaBloqueo.style.display = "none";
+      if (errorClave) errorClave.textContent = "";
+      iniciarEfectoBromita();
+    } else {
+      if (errorClave) errorClave.textContent = "Contraseña incorrecta, inténtalo de nuevo.";
+      inputClave.value = "";
+      inputClave.focus();
+    }
+  }
+
+  btnEntrar.addEventListener("click", validarClave);
+  inputClave.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") validarClave();
+  });
+});
 });
