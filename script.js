@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
 /* ==========================================
        0) CONTRASEÑA + PANTALLA COMPLETA + ESCALADA PROGRESIVA
        ========================================== */
-    const CLAVE_CORRECTA = "0909009090"; // Cambia aquí tu contraseña
+    const CLAVE_CORRECTA = "020"; // Cambia aquí tu contraseña
     const pantallaBloqueo = document.getElementById("pantalla-bloqueo");
     const inputClave = document.getElementById("input-clave");
     const btnEntrar = document.getElementById("btn-entrar");
